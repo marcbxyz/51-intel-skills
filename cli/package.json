@@ -1,0 +1,31 @@
+{
+  "name": "@fiftyone/intel-cli",
+  "version": "1.0.0",
+  "description": "Thin JSON-first CLI for AI agents and analysts querying 51 Intel institutional digital-assets and Open & Sovereign AI data.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "fiftyone-intel": "./bin/fiftyone-intel.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "keywords": [
+    "51-intel",
+    "institutional-crypto",
+    "sovereign-ai",
+    "x402",
+    "mpp",
+    "mcp",
+    "ai-agents"
+  ],
+  "homepage": "https://fiftyone.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marcbxyz/51-intel-skills"
+  }
+}

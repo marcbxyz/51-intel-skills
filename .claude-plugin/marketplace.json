@@ -1,0 +1,24 @@
+{
+  "name": "fiftyone-intel",
+  "owner": {
+    "name": "51 Intel (Fiftyone Group LLC)",
+    "url": "https://fiftyone.xyz"
+  },
+  "plugins": [
+    {
+      "name": "intel",
+      "description": "Institutional digital assets and Open & Sovereign AI research intelligence from 51 Intel via Remote MCP, CLI, x402 v2, and MPP.",
+      "version": "1.0.0",
+      "source": "./",
+      "skills": [
+        "./SKILL.md"
+      ],
+      "mcpServers": {
+        "fiftyone-intel": {
+          "type": "http",
+          "url": "https://api.fiftyone.xyz/mcp"
+        }
+      }
+    }
+  ]
+}
