@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "xyz.fiftyone/intel",
   "title": "51 Intel",
-  "description": "Primary-source institutional intelligence for digital assets (bank adoption, Sworn Graph ADV/N-CEN/DORA vendor plumbing, audited 51 Trust Scores, regulatory licences, stablecoin reserves, Tier 1 private financials) and Open & Sovereign AI in institutional finance.",
+  "description": "Institutional digital-asset & sovereign AI intel: bank adoption, 51 Trust Scores & regulatory risk.",
   "version": "1.2.0",
   "websiteUrl": "https://fiftyone.xyz",
   "repository": {
