@@ -70,3 +70,8 @@ fiftyone-intel balance
 - Always preserve `asOf` timestamps and `sourceUrl` citations.
 - When `found: false` or a field is null, report "not recorded in 51 Intel" — never guess or fabricate facts.
 - Transient session caching (<= 24 hours) is permitted; bulk mirroring, systematic enumeration, model training, and commercial resale require an Enterprise license (`https://fiftyone.xyz/pricing`).
+
+## Data & Accuracy Disclaimer
+
+- 51 Intel data, company/vendor records, Trust Scores, and Ask 51 answers are partially generated, extracted, or compiled using AI and automated systems and may contain inaccuracies or omissions.
+- All outputs are provided **as-is without warranty** and for informational purposes only (not financial, legal, regulatory, or investment advice). Independently verify facts against primary `sourceUrl` citations before relying on them; Fiftyone Group LLC assumes no liability for errors, omissions, or reliance.
