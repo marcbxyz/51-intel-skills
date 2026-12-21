@@ -1,0 +1,33 @@
+{
+  "name": "fiftyone-intel",
+  "version": "1.2.0",
+  "description": "Primary-source institutional digital-asset intelligence and verification from 51 Intel (bank adoption, audited 51 Trust Scores, regulatory licences & regimes, stablecoin reserves, funding, research, and watchlists).",
+  "author": {
+    "name": "Fiftyone Group LLC",
+    "email": "support@fiftyone.xyz",
+    "url": "https://fiftyone.xyz"
+  },
+  "homepage": "https://app.fiftyone.xyz/integrations",
+  "repository": "https://github.com/marcbxyz/51-intel-skills",
+  "privacyPolicyUrl": "https://app.fiftyone.xyz/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "license": "Apache-2.0",
+  "keywords": [
+    "digital-assets",
+    "institutional-finance",
+    "stablecoins",
+    "tokenization",
+    "custody",
+    "compliance",
+    "regulation",
+    "trust-scores",
+    "market-intelligence",
+    "mcp"
+  ],
+  "mcpServers": {
+    "fiftyone-intel": {
+      "type": "http",
+      "url": "https://api.fiftyone.xyz/mcp"
+    }
+  }
+}

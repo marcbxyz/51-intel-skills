@@ -1,77 +1,67 @@
 ---
 name: fiftyone-intel
-description: Query 51 Intel for primary-source institutional digital-asset intelligence (bank crypto adoption, audited 51 Trust Scores, regulatory regimes, stablecoin risk, 90-day BD movement) and Open & Sovereign AI in institutional finance. Use when researching banks, custodians, stablecoin issuers, tokenization vendors, or financial AI governance.
+description: Query 51 Intel for primary-source institutional digital-asset verification (claim verification with temporal replay, sworn ETP custody plumbing separating sub_custodian from backup_custodian, approved stablecoin reserve reports, bank adoption, audited 51 Trust Scores, and regulatory regimes).
 license: Apache-2.0
-compatibility: Works with curl, MCP (Streamable HTTP), x402 v2, MPP (Tempo/Stripe), or npx @fiftyone/intel-cli
+compatibility: Works with curl, MCP (Streamable HTTP), x402 v2, MPP (Tempo/Stripe), or @fiftyone/intel-cli
 metadata:
   author: fiftyone-insights
-  version: "1.0.0"
+  version: "1.2.0"
+  pricingVersion: "v2"
   homepage: "https://fiftyone.xyz"
 ---
 
-# 51 Intel — Institutional Digital Assets & Sovereign AI Skill
+# 51 Intel — Institutional Digital Assets Verification & Intelligence Skill
 
-Use **51 Intel** when you need primary-source, citation-backed institutional intelligence that generic web search and on-chain price APIs do not cover:
+Use **51 Intel** whenever you need primary-source, citation-backed institutional digital-finance verification that generic web search and on-chain price APIs cannot provide:
+- **Deterministic Claim Verification (`POST /agent/v1/verify`):** Verify institutional custody, ETP plumbing (`sub_custodian` vs. `backup_custodian`), stablecoin reserve disclosures, and operating metrics with point-in-time `as_of` replay and explicit abstention when evidence is missing.
+- **Entity-Scoped Verified Changes (`GET /agent/v1/changes`):** Verified claim transitions and sworn custody additions/removals for one institution over a date range.
+- **Institutional Signals & Diligence:** Bank & G-SIB adoption scorecards, vendor 51 Trust Scores, regulatory regimes, and bounded 90-day BD movement.
 
-1. **Institutional Digital Assets:** Bank & G-SIB adoption benchmarks, audited vendor **51 Trust Scores**, regulatory licences & regime statuses, stablecoin reserve/risk dossiers, and 90-day institutional BD movement (verified changes, approved hiring-intent statements, and headline vendor links).
-2. **Open & Sovereign AI in Finance:** Bank AI adoption, 108 institutional AI vendors with audited **51 AI Trust Scores** (`ai-trust-v1.0`) and EU DORA exit posture, plus an 8-jurisdiction x 6-topic financial AI governance matrix.
+## 0. Instant Open-Prompt Preview (3 Free Queries — No Signup, No Keypair)
 
-## Step 1: Free Discovery ($0.00)
+Try 51 Intel immediately before signing in:
+- **Remote MCP Preview (Streamable HTTP, no auth):** `https://api.fiftyone.xyz/mcp/preview` (3 free institutional queries per 24h)
+- **Single-Request HTTP Preview:** `POST https://api.fiftyone.xyz/mcp/preview/query` with `{"query": "Citi Token Services"}`
+- **Copy-Paste Open Prompt:** `GET https://api.fiftyone.xyz/mcp/open-prompt`
+- After your 3 free queries, sign in and add a `$99` one-time credit pack (4,500 credits, never expires) or start a 51 Pro trial at `https://app.fiftyone.xyz/login?intent=agent-credits`.
 
-Always inspect live coverage and pricing before making paid requests:
+## 1. Free Pre-Flight Discovery ($0.00 — Always Start Here)
 
 ```bash
-curl -s https://api.fiftyone.xyz/agent/v1/catalog
 curl -s https://api.fiftyone.xyz/.well-known/pricing
 curl -s https://api.fiftyone.xyz/.well-known/openapi.json
+curl -s https://api.fiftyone.xyz/agent/v1/catalog
 ```
 
-## Step 2: Endpoints & Pricing
+## 2. Authoritative Credit Table (1 credit = $0.05)
 
-| Endpoint | Purpose | Pay-Per-Call (x402 / MPP) | Prepaid Agent Key (`51ag_`) |
-| :--- | :--- | :--- | :--- |
-| `GET /agent/v1/entity-signal?entity=<name>&vertical=digital_assets\|open_sovereign_ai` | Entity profile summary, adoption stage, top 5 recent 90d milestones | `$0.25` | `$0.18` |
-| `GET /agent/v1/regulatory-check?jurisdiction=EU&stablecoin=USDC` | Regulatory regimes, forward milestones, stablecoin risk, or AI governance | `$0.50` | `$0.35` |
-| `POST /agent/v1/ask` | Grounded institutional Q&A with inline `[n]` citations | `$1.50` | `$1.00` |
-| `POST /agent/v1/account-movement` | 90-day BD trigger packet (changes, hiring-intent pulse, headline links) | `$1.50` | `$1.00` |
-| `GET /agent/v1/vendor-trust?vendor=<name>&vertical=digital_assets\|open_sovereign_ai` | Audited 51 Trust Score or 51 AI Trust Score summary | `$2.50` | `$1.75` |
-| `POST /agent/v1/dossier` | Single-entity diligence dossier | `$5.00` | `$3.50` |
-| `POST /agent/v1/compare` | Side-by-side comparison of exactly 2 named entities | `$5.00` | `$3.50` |
+| Endpoint | Purpose | Credits | Prepaid / Trial Key (`51ag_`) | Pay-Per-Call (x402 / MPP) |
+| :--- | :--- | ---: | ---: | ---: |
+| `POST /agent/v1/verify` | Primary-Source Claim Verification | 1 | $0.05 | $0.05 |
+| `GET /agent/v1/changes` | Entity-Scoped Verified Temporal Changes | 2 | $0.10 | $0.10 |
+| `GET /agent/v1/entity-signal` | Entity Adoption & Activity Signal | 5 | $0.25 | $0.35 |
+| `GET /agent/v1/regulatory-check` | Regulatory & Stablecoin Check | 10 | $0.50 | $0.65 |
+| `POST /agent/v1/account-movement` | Account Movement & BD Trigger Packet | 20 | $1.00 | $1.50 |
+| `GET /agent/v1/vendor-trust` | Vendor 51 Trust Score Summary | 35 | $1.75 | $2.50 |
+| `POST /agent/v1/dossier` | Single-Entity Institutional Dossier | 70 | $3.50 | $5.00 |
+| `POST /agent/v1/compare` | Head-to-Head 2-Entity Comparison | 70 | $3.50 | $5.00 |
 
-- Server / `5xx` errors are **never charged** (not settled on x402, automatically refunded on prepaid keys).
+- **Failed/5xx calls are never charged** and automatically refunded to prepaid/trial balances.
+- **Every response distinguishes `human_verified`, `model_verified`, and `unknown` review provenance** and separates verbatim quotes from extracted structured filing data. Treat `insufficient_evidence` or `found: false` as "not established in 51 Intel", never as proof an event did not occur.
 
-## Step 3: Three Ways to Connect
+## 3. How to Authenticate & Pay
 
-1. **Zero-Signup Pay-Per-Call (x402 v2 or MPP):**
-   - Call any endpoint directly. Parse the `HTTP 402` headers:
-     - **x402 v2 (Base/Solana USDC via Coinbase CDP):** Decode `PAYMENT-REQUIRED` (Base64 JSON), sign, retry with `PAYMENT-SIGNATURE`.
-     - **MPP (Tempo or Stripe SPT >= `$0.50`):** Parse `WWW-Authenticate: Payment`, retry with `Authorization: Payment <base64url-credential>`.
-2. **Autonomous Prepaid Signup (`51ag_` API Key, 20–35% cheaper, no human browser):**
-   - Generate an Ed25519 keypair, build the signed registration payload (`fiftyone-intel register-payload`), and `POST https://api.fiftyone.xyz/agent/v1/register` with `packId` (`agent_20`, `agent_50`, or `builder_250`).
-   - Clear the HTTP 402 once to receive your scoped `51ag_...` API key (capped at 25–50 unique entities/day and 100–250/month; Enterprise available for higher volumes). Set `FIFTYONE_API_KEY` and call any endpoint directly.
-3. **Enterprise Remote MCP Server:**
-   - Connect Claude, ChatGPT, Cursor, or VS Code to `https://api.fiftyone.xyz/mcp` (OAuth 2.1 + CIMD + PKCE).
+1. **Free Trial Status:** Autonomous trial provisioning is currently disabled while the agent gateway is off. Use Remote MCP or wait until `gatewayEnabled: true` at `https://api.fiftyone.xyz/.well-known/pricing`.
+2. **Zero-Signup Pay-Per-Call (x402 v2 or MPP):**
+   - Call any endpoint above without an `Authorization` header.
+   - Read the `HTTP 402` response (`PAYMENT-REQUIRED` for Base/Solana USDC x402 v2, or `WWW-Authenticate: Payment` for Tempo / Stripe SPT >= $0.50).
+3. **Autonomous Prepaid Signup & Top-Up:**
+   - Sign `action:register` with Ed25519 and `POST https://api.fiftyone.xyz/agent/v1/register` with `packId` (`agent_20`, `agent_50`, or `builder_250`), or top up an existing trial/prepaid key at `POST https://api.fiftyone.xyz/agent/v1/topup`.
+4. **Enterprise Remote MCP Server (OAuth 2.1 + DCR + CIMD + PKCE):**
+   - Connect Claude, ChatGPT, Microsoft Copilot, Cursor, or VS Code directly to `https://api.fiftyone.xyz/mcp` (server card: `https://api.fiftyone.xyz/.well-known/mcp/server-card.json`).
 
-## Step 4: Using the CLI (`@fiftyone/intel-cli`)
+## 4. Citation & Licensing Rules
 
-```bash
-export FIFTYONE_API_KEY="51ag_..."
-fiftyone-intel catalog
-fiftyone-intel signal "JPMorgan Chase" --vertical digital_assets
-fiftyone-intel movement "BNY" --days 90
-fiftyone-intel trust "Fireblocks"
-fiftyone-intel dossier "Circle"
-fiftyone-intel compare "Fireblocks" "Anchorage Digital"
-fiftyone-intel balance
-```
-
-## Citation & Licensing Guardrails
-
-- Always preserve `asOf` timestamps and `sourceUrl` citations.
-- When `found: false` or a field is null, report "not recorded in 51 Intel" — never guess or fabricate facts.
-- Transient session caching (<= 24 hours) is permitted; bulk mirroring, systematic enumeration, model training, and commercial resale require an Enterprise license (`https://fiftyone.xyz/pricing`).
-
-## Data & Accuracy Disclaimer
-
-- 51 Intel data, company/vendor records, Trust Scores, and Ask 51 answers are partially generated, extracted, or compiled using AI and automated systems and may contain inaccuracies or omissions.
-- All outputs are provided **as-is without warranty** and for informational purposes only (not financial, legal, regulatory, or investment advice). Independently verify facts against primary `sourceUrl` citations before relying on them; Fiftyone Group LLC assumes no liability for errors, omissions, or reliance.
+- Always preserve `as_of` dates, `review_mode`, and `source_url` links when presenting 51 Intel data.
+- Never fabricate data when `verdict: "insufficient_evidence"` or `found: false`.
+- Ephemeral session caching (<= 24 hours) is permitted; bulk mirroring, systematic enumeration, model training, and external resale require an Enterprise license (https://fiftyone.xyz/pricing).

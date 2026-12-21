@@ -1,17 +1,22 @@
 {
   "name": "fiftyone-intel",
+  "description": "Official 51 Intel plugin marketplace for primary-source institutional digital-asset intelligence, claim verification, audited 51 Trust Scores, and regulatory regimes.",
   "owner": {
     "name": "51 Intel (Fiftyone Group LLC)",
     "url": "https://fiftyone.xyz"
   },
+  "metadata": {
+    "description": "Official 51 Intel plugin marketplace for primary-source institutional digital-asset intelligence, claim verification, audited 51 Trust Scores, and regulatory regimes.",
+    "version": "1.2.0"
+  },
   "plugins": [
     {
-      "name": "intel",
-      "description": "Institutional digital assets and Open & Sovereign AI research intelligence from 51 Intel via Remote MCP, CLI, x402 v2, and MPP.",
-      "version": "1.0.0",
+      "name": "fiftyone-intel",
+      "description": "Primary-source institutional digital-asset intelligence and claim verification from 51 Intel via Remote MCP, Agent Skill, and CLI.",
+      "version": "1.2.0",
       "source": "./",
       "skills": [
-        "./SKILL.md"
+        "./skills/fiftyone-intel"
       ],
       "mcpServers": {
         "fiftyone-intel": {

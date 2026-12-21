@@ -1,8 +1,8 @@
 {
   "name": "fiftyone-intel",
   "displayName": "51 Intel",
-  "version": "1.0.0",
-  "description": "Primary-source institutional digital assets and Open & Sovereign AI intelligence (bank adoption, audited 51 Trust Scores, regulatory regimes, stablecoin risk, 90-day BD movement).",
+  "version": "1.2.0",
+  "description": "Primary-source institutional digital-asset intelligence and claim verification (bank adoption, audited 51 Trust Scores, regulatory regimes, stablecoin reserves, 90-day BD movement).",
   "publisher": "Fiftyone Group LLC",
   "homepage": "https://fiftyone.xyz",
   "skills": [
