@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Works with curl, MCP (Streamable HTTP), x402 v2, MPP (Tempo/Stripe), or @fiftyone/intel-cli
 metadata:
   author: fiftyone-insights
-  version: "1.2.0"
+  version: "1.3.0"
   pricingVersion: "v2"
   homepage: "https://fiftyone.xyz"
 ---
@@ -60,7 +60,25 @@ curl -s https://api.fiftyone.xyz/agent/v1/catalog
 4. **Enterprise Remote MCP Server (OAuth 2.1 + DCR + CIMD + PKCE):**
    - Connect Claude, ChatGPT, Microsoft Copilot, Cursor, or VS Code directly to `https://api.fiftyone.xyz/mcp` (server card: `https://api.fiftyone.xyz/.well-known/mcp/server-card.json`).
 
-## 4. Citation & Licensing Rules
+## 4. Pro / Enterprise Remote MCP & REST GTM / BD Tools
+
+Connected Pro, trial, and Enterprise accounts on `https://api.fiftyone.xyz/mcp` (and `/api/v1` when enabled for your account) include structured, read-only BD and GTM intelligence tools requiring zero CRM admin integration:
+
+- **`search_licences` (`GET /api/v1/licences`):** Query loaded global regulatory registers (including Argentina CNV PSAV, Brazil BCB Payment Institutions, El Salvador CNAD PSAD, and Malaysia SC DAX alongside MiCA, OCC, NYDFS, FCA, MAS, HKMA, JFSA, VARA, ADGM, BMA, and FINMA). Filter by `region` (`north_america`, `europe`, `latam`, `apac`, `mena`, `africa`, `offshore`), `effectiveAfter` (`YYYY-MM-DD`), `country`, `register`, `query`, and `sort: "newest"`.
+- **`search_licence_changes` (`GET /api/v1/licence-changes`):** Track licences gained, lost, withdrawn, or modified. Pass `scope: "all"` (with optional `region`, `country`, `changeType`) to surface newly licensed VASPs/PSAVs/CASPs before they are even profiled in 51 Intel.
+- **`search_warm_intro_paths` (`GET /api/v1/relationships/warm-paths`):** Find verified 2-hop warm introduction paths without needing HubSpot or Pipeline admin access. Pass `target` + optional `viaPartners` (e.g. `["Chainalysis", "Circle"]`) to see who can introduce you into a bank, OR pass `partner` to list institutions working with them filtered by `region`/`stage`.
+- **`get_competitor_footprint` (`GET /api/v1/competitors/:id/footprint`):** Unified verified customer and partner footprint for competitors (e.g. `"Fireblocks"`, `"Dfns"`), merging live deployments and the relationship graph with stage/region breakdowns and optional whitespace institutions.
+- **`get_institution_playbook` (`GET /api/v1/companies/:id/playbook`):** Read a bank's digital-asset playbook (bottom line, phases, moves by stage, partners, capability gaps, hiring effort, and active licences). Falls back deterministically to `source: "verified_facts"` when no narrative playbook is stored yet.
+- **`search_live_deployments` (`GET /api/v1/deployments`):** Search production buyer-to-product institutional deployments with stage, confirmation state, and primary source links.
+
+### BD & GTM Orchestration (Claude / Swan AI / CRM)
+
+- **Spot newly licensed buyers first:** Run `search_licence_changes` with `scope: "all"`, `changeType: "added"`, and `region: "latam"` (or `"europe"`, `"apac"`, `"mena"`, `"africa"`).
+- **Turn cold outreach into warm intros:** Call `search_warm_intro_paths` with your partner stack as `viaPartners` before reaching out to a target bank, or query `partner: "Chainalysis"` with `region: "latam"` to pull reachable banks ranked by Digital Asset Adoption Index score.
+- **Map competitor accounts & whitespace:** Call `get_competitor_footprint` for `"Fireblocks"` or `"Dfns"` with `region` and `includeWhitespace: true`.
+- **Tailor sales-engineering stories:** Pull `get_institution_playbook` for the target bank (e.g. `"JPMorgan Chase"`, `"TD Bank"`) to ground outreach and solution architecture in verified moves, gaps, and licences.
+
+## 5. Citation & Licensing Rules
 
 - Always preserve `as_of` dates, `review_mode`, and `source_url` links when presenting 51 Intel data.
 - Never fabricate data when `verdict: "insufficient_evidence"` or `found: false`.
