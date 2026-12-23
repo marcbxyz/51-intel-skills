@@ -32,6 +32,17 @@ Connect any MCP client supporting **Streamable HTTP + OAuth 2.1 (PKCE S256 / DCR
 - **Thin CLI (`cli/`):** `@fiftyone/intel-cli` (`fiftyone-intel`) JSON-first command-line wrapper.
 - **Brand Assets (`assets/`):** 512x512 light and dark PNG icons for Anthropic, OpenAI, and MCP directory submissions.
 
+## Pro & Enterprise BD / GTM Tools (MCP & REST)
+
+When connected to `https://api.fiftyone.xyz/mcp` (or `/api/v1` when enabled), GTM and BD workflows in Claude, Swan AI, or your CRM can call:
+
+- `search_licences` — global licensing registers (incl. Argentina CNV PSAV & Brazil BCB Payment Institutions) with `region`, `effectiveAfter`, and `sort: "newest"`.
+- `search_licence_changes` — pass `scope: "all"` to catch newly licensed untracked firms as buying signals across regions.
+- `search_warm_intro_paths` (`GET /api/v1/relationships/warm-paths`) — 2-hop warm introduction paths without needing CRM admin access.
+- `get_competitor_footprint` (`GET /api/v1/competitors/:id/footprint`) — unified competitor deployments, relationships, and whitespace targets (e.g. Fireblocks, Dfns).
+- `get_institution_playbook` (`GET /api/v1/companies/:id/playbook`) — stored bank playbooks or verified structured facts plus active licences.
+- `search_live_deployments` (`GET /api/v1/deployments`) — verified buyer-to-product institutional deployments.
+
 ## Scope & Safety
 
 51 Intel is strictly an institutional research, verification, and market-intelligence connector. It does not custody assets, execute trades, move funds, transfer cryptocurrency, or provide investment advice.
